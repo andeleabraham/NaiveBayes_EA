@@ -1703,14 +1703,14 @@ void UpdateDashboard()
    int cx     = DashboardX;
    int cy     = DashboardY;
    int corner = DashboardCorner;
-   int lh     = 14;
-   int rx     = cx + 345;   // right column X offset
+   int lh     = 17;
+   int rx     = cx + 410;   // right column X offset
 
    // Background panels
    CreatePanel(DASH_PREFIX + "BG_L", MathMax(0, cx - 5), MathMax(0, cy - 5),
-               340, 900, corner, C'8,12,28', C'60,80,120');
+               405, 1600, corner, C'8,12,28', C'60,80,120');
    CreatePanel(DASH_PREFIX + "BG_R", MathMax(0, rx - 5), MathMax(0, cy - 5),
-               310, 900, corner, C'8,12,28', C'60,80,120');
+               405, 1600, corner, C'8,12,28', C'60,80,120');
 
    // ======================================================================
    //  LEFT COLUMN — Brain State
@@ -1718,37 +1718,38 @@ void UpdateDashboard()
    int row = 0;
    string session = GetSession();
 
-   DashLine("00_title", "[ NAIVE BAYES BRAIN v2.0 ]",  cx, cy, row, lh, corner, clrWhite, 10); row++;
-   DashLine("00b_sym",  _Symbol + "  M15",              cx, cy, row, lh, corner, clrCyan,  9);  row++;
+   DashLine("00_title", "[ NAIVE BAYES BRAIN v2.0 ]",  cx, cy, row, lh, corner, clrWhite, 12); row++;
+   DashLine("00b_sym",  _Symbol + "  |  M15",           cx, cy, row, lh, corner, clrCyan,  11);  row++;
    row++;
 
-   DashLine("01_sess",  "Session : " + session,         cx, cy, row, lh, corner, clrCyan, 9); row++;
+   DashLine("01_sess",  "Session : " + session,         cx, cy, row, lh, corner, clrCyan, 10); row++;
 
    // Signal state
    color sigClr = clrGray;
    if(StringFind(g_SignalLabel, "BUY") >= 0)    sigClr = clrLime;
    if(StringFind(g_SignalLabel, "SELL") >= 0)   sigClr = clrRed;
    if(StringFind(g_SignalLabel, "PREP") >= 0)   sigClr = clrYellow;
-   DashLine("02_sig",   "Signal  : " + g_SignalLabel,   cx, cy, row, lh, corner, sigClr, 10); row++;
+   DashLine("02_sig",   "Signal  : " + g_SignalLabel,   cx, cy, row, lh, corner, sigClr, 11); row++;
 
    // Probabilities
    color probClr = (g_Confidence >= HighProbThreshold) ? clrGold :
                    (g_Confidence >= MedProbThreshold) ? clrLime : clrSilver;
-   DashLine("02b_prob", "  Prob  : BUY " + DoubleToString(g_ClassProbs[NB_BUY], 1) +
-            "% | SELL " + DoubleToString(g_ClassProbs[NB_SELL], 1) +
-            "% | HOLD " + DoubleToString(g_ClassProbs[NB_HOLD], 1) + "%",
-            cx, cy, row, lh, corner, clrSilver, 8); row++;
+   DashLine("02b_p1",  "  BUY  " + DoubleToString(g_ClassProbs[NB_BUY], 1) +
+            "%     SELL  " + DoubleToString(g_ClassProbs[NB_SELL], 1) + "%",
+            cx, cy, row, lh, corner, clrSilver, 10); row++;
+   DashLine("02b_p2",  "  HOLD " + DoubleToString(g_ClassProbs[NB_HOLD], 1) + "%",
+            cx, cy, row, lh, corner, clrSilver, 10); row++;
 
    string confTag = (g_Confidence >= HighProbThreshold) ? " [INSTANT]" :
                     (g_Confidence >= MedProbThreshold)  ? " [ARMED]" : "";
    DashLine("02c_conf", "  Conf  : " + DoubleToString(g_Confidence, 1) + "%" + confTag,
-            cx, cy, row, lh, corner, probClr, 9); row++;
+            cx, cy, row, lh, corner, probClr, 10); row++;
 
    // HA gate status
    string haStr = g_HA_Bullish ? (g_HA_Topless ? "BULL TOPLESS" : "BULL") :
                   g_HA_Bearish ? (g_HA_Bottomless ? "BEAR BOTTOMLESS" : "BEAR") : "NEUTRAL";
    color  haClr = g_HA_Bullish ? clrLime : (g_HA_Bearish ? clrRed : clrGray);
-   DashLine("02d_ha",   "  HA    : " + haStr,           cx, cy, row, lh, corner, haClr, 8); row++;
+   DashLine("02d_ha",   "  HA    : " + haStr,           cx, cy, row, lh, corner, haClr, 10); row++;
 
    // Volatility
    string volStr = (g_ATRPips >= ATR_VolatilityGate * 2) ? "HIGH" :
@@ -1758,17 +1759,17 @@ void UpdateDashboard()
    DashLine("03_vol",   "Volatil : " + volStr + "  ATR=" +
             DoubleToString(g_ATRPips, 1) + "p  x" +
             DoubleToString(g_VolatilityMult, 1),
-            cx, cy, row, lh, corner, volClr, 9); row++;
+            cx, cy, row, lh, corner, volClr, 10); row++;
    row++;
 
    // --- Features section ---
-   DashLine("04_fhdr",  "-- Features --",               cx, cy, row, lh, corner, clrDodgerBlue, 8); row++;
+   DashLine("04_fhdr",  "-- Features --",               cx, cy, row, lh, corner, clrDodgerBlue, 9); row++;
 
    // RSI
    string rsiLbl = (g_RSI < 30) ? " [OVERSOLD]" : (g_RSI > 70) ? " [OVERBOUGHT]" : "";
    color  rsiClr = (g_RSI < 30) ? clrLime : (g_RSI > 70) ? clrRed : clrSilver;
    DashLine("04a_rsi",  "  RSI     : " + DoubleToString(g_RSI, 1) + rsiLbl,
-            cx, cy, row, lh, corner, rsiClr, 8); row++;
+            cx, cy, row, lh, corner, rsiClr, 9); row++;
 
    // MA cross
    double maGap = PriceToPips(g_MAFast - g_MASlow);
@@ -1776,21 +1777,21 @@ void UpdateDashboard()
    color  maClr = (maGap > 0.5) ? clrLime : (maGap < -0.5) ? clrRed : clrGray;
    DashLine("04b_ma",   "  MA Cross: " + maCross + " (" +
             (maGap >= 0 ? "+" : "") + DoubleToString(maGap, 1) + "p)",
-            cx, cy, row, lh, corner, maClr, 8); row++;
+            cx, cy, row, lh, corner, maClr, 9); row++;
 
    // Volume
    color vrClr = (g_VolRatio >= 2.0) ? clrLime :
                  (g_VolRatio <= 0.5) ? clrRed : clrSilver;
    DashLine("04c_vol",  "  Volume  : " + g_VolumeState +
             " (x" + DoubleToString(g_VolRatio, 1) + ")",
-            cx, cy, row, lh, corner, vrClr, 8); row++;
+            cx, cy, row, lh, corner, vrClr, 9); row++;
 
    // Session feature
-   DashLine("04d_sf",   "  Session : " + session,       cx, cy, row, lh, corner, clrAqua, 8); row++;
+   DashLine("04d_sf",   "  Session : " + session,       cx, cy, row, lh, corner, clrAqua, 9); row++;
    row++;
 
    // --- ICT Context section ---
-   DashLine("05_ihdr",  "-- ICT Context --",             cx, cy, row, lh, corner, clrDodgerBlue, 8); row++;
+   DashLine("05_ihdr",  "-- ICT Context --",             cx, cy, row, lh, corner, clrDodgerBlue, 9); row++;
 
    // Structure (BOS/CHoCH)
    color  stClr = (g_StructureLabel == "BULLISH") ? clrLime :
@@ -1798,22 +1799,22 @@ void UpdateDashboard()
    string stStr = g_StructureLabel;
    if(g_BOS)   stStr += " BOS";
    if(g_CHoCH) stStr += " CHoCH!";
-   DashLine("05a_str",  "  Struct  : " + stStr,         cx, cy, row, lh, corner, stClr, 8); row++;
+   DashLine("05a_str",  "  Struct  : " + stStr,         cx, cy, row, lh, corner, stClr, 9); row++;
 
    if(g_SwingHigh1 > 0 || g_SwingLow1 > 0) {
-      DashLine("05a2_sw", "    SH:" +
+      DashLine("05a2_sw", "    SH: " +
                (g_SwingHigh1 > 0 ? DoubleToString(g_SwingHigh1, _Digits) : "n/a") +
-               " SL:" +
+               "   SL: " +
                (g_SwingLow1 > 0 ? DoubleToString(g_SwingLow1, _Digits) : "n/a"),
-               cx, cy, row, lh, corner, clrSilver, 7); row++;
-   } else { DashLine("05a2_sw", "", cx, cy, row, lh, corner, clrGray, 7); row++; }
+               cx, cy, row, lh, corner, clrSilver, 9); row++;
+   } else { DashLine("05a2_sw", "", cx, cy, row, lh, corner, clrGray, 9); row++; }
 
    // H4 / D1 Bias
    string h4Lbl = (g_H4Bias > 0) ? "BULL" : (g_H4Bias < 0) ? "BEAR" : "NEUT";
    string d1Lbl = (g_D1Bias > 0) ? "BULL" : (g_D1Bias < 0) ? "BEAR" : "NEUT";
    color  h4Clr = (g_H4Bias > 0) ? clrLime : (g_H4Bias < 0) ? clrRed : clrGray;
-   DashLine("05b_h4",   "  H4 Bias : " + h4Lbl + "  D1: " + d1Lbl,
-            cx, cy, row, lh, corner, h4Clr, 8); row++;
+   DashLine("05b_h4",   "  H4 Bias : " + h4Lbl + "   D1: " + d1Lbl,
+            cx, cy, row, lh, corner, h4Clr, 9); row++;
 
    // Order Blocks
    string obStr = "";
@@ -1827,8 +1828,18 @@ void UpdateDashboard()
    }
    color obClr = g_NearBullOB ? clrLime : (g_NearBearOB ? clrRed : clrGray);
    string obNear = (g_NearBullOB || g_NearBearOB) ? " << NEAR" : "";
-   DashLine("05c_ob",   "  OB      : " + (obStr != "" ? obStr + obNear : "none"),
-            cx, cy, row, lh, corner, obClr, 7); row++;
+   DashLine("05c_ob",   "  OB" + obNear + (obStr != "" ? ":" : " : none"),
+            cx, cy, row, lh, corner, obClr, 9); row++;
+   if(g_BullOB_High > 0) {
+      DashLine("05c_ob2", "    Bull: " + DoubleToString(g_BullOB_Low, _Digits) +
+               " - " + DoubleToString(g_BullOB_High, _Digits),
+               cx, cy, row, lh, corner, clrLime, 9); row++;
+   } else { DashLine("05c_ob2", "", cx, cy, row, lh, corner, clrGray, 9); row++; }
+   if(g_BearOB_High > 0) {
+      DashLine("05c_ob3", "    Bear: " + DoubleToString(g_BearOB_Low, _Digits) +
+               " - " + DoubleToString(g_BearOB_High, _Digits),
+               cx, cy, row, lh, corner, clrTomato, 9); row++;
+   } else { DashLine("05c_ob3", "", cx, cy, row, lh, corner, clrGray, 9); row++; }
 
    // FVG
    string fvgStr = IntegerToString(g_FVGCount) + " active";
@@ -1838,16 +1849,22 @@ void UpdateDashboard()
                 DoubleToString(g_NearestFVGHigh, _Digits);
    }
    color fvgClr = (g_NearBullFVG || g_NearBearFVG) ? clrDodgerBlue : clrGray;
-   DashLine("05d_fvg",  "  FVG     : " + fvgStr,
-            cx, cy, row, lh, corner, fvgClr, 7); row++;
+   DashLine("05d_fvg",  "  FVG     : " + IntegerToString(g_FVGCount) + " active",
+            cx, cy, row, lh, corner, fvgClr, 9); row++;
+   if(g_NearBullFVG || g_NearBearFVG) {
+      DashLine("05d_fvg2", "    Near " + (g_NearBullFVG ? "BULL" : "BEAR") + ": " +
+               DoubleToString(g_NearestFVGLow, _Digits) + " - " +
+               DoubleToString(g_NearestFVGHigh, _Digits),
+               cx, cy, row, lh, corner, fvgClr, 9); row++;
+   } else { DashLine("05d_fvg2", "", cx, cy, row, lh, corner, clrGray, 9); row++; }
 
    // Liquidity Sweep
    if(g_LiquiditySweep) {
       DashLine("05e_swp", "  Sweep   : " + g_SweepLevel +
                (g_SweepDir == 1 ? " (expect UP)" : " (expect DN)"),
-               cx, cy, row, lh, corner, clrGold, 8);
+               cx, cy, row, lh, corner, clrGold, 9);
    } else {
-      DashLine("05e_swp", "  Sweep   : none", cx, cy, row, lh, corner, clrDimGray, 7);
+      DashLine("05e_swp", "  Sweep   : none", cx, cy, row, lh, corner, clrDimGray, 9);
    }
    row++;
 
@@ -1856,56 +1873,63 @@ void UpdateDashboard()
       string crtDir = g_CRT_Bull ? "CRT-BULL" : "CRT-BEAR";
       DashLine("05f_crt", "  CRT     : " + crtDir + " @ " +
                DoubleToString(g_CRT_Level, _Digits),
-               cx, cy, row, lh, corner, clrGold, 8);
+               cx, cy, row, lh, corner, clrGold, 9);
    } else {
-      DashLine("05f_crt", "  CRT     : none", cx, cy, row, lh, corner, clrDimGray, 7);
+      DashLine("05f_crt", "  CRT     : none", cx, cy, row, lh, corner, clrDimGray, 9);
    }
    row++;
 
    // Fibonacci
    if(g_Fib50 > 0) {
-      string fibNear = g_NearFib618 ? " << 0.618" : (g_NearFib50 ? " << 0.5" : "");
       color  fibClr = (g_NearFib618 || g_NearFib50) ? clrGold : clrSilver;
-      DashLine("05g_fib", "  Fib     : 0.5@" + DoubleToString(g_Fib50, _Digits) +
-               "  0.618@" + DoubleToString(g_Fib618, _Digits) + fibNear,
-               cx, cy, row, lh, corner, fibClr, 7);
+      DashLine("05g_fib",  "  Fib 0.5  : " + DoubleToString(g_Fib50, _Digits) +
+               (g_NearFib50 ? "  <<" : ""),
+               cx, cy, row, lh, corner, fibClr, 9); row++;
+      DashLine("05g_fib2", "  Fib 0.618: " + DoubleToString(g_Fib618, _Digits) +
+               (g_NearFib618 ? "  <<" : ""),
+               cx, cy, row, lh, corner, fibClr, 9);
    } else {
-      DashLine("05g_fib", "  Fib     : n/a", cx, cy, row, lh, corner, clrDimGray, 7);
+      DashLine("05g_fib",  "  Fib     : n/a", cx, cy, row, lh, corner, clrDimGray, 9);
+      DashLine("05g_fib2", "",                 cx, cy, row, lh, corner, clrGray,    9);
    }
    row++;
 
    // Pivots
    if(g_PP > 0) {
-      DashLine("05h_pvt", "  Pivot   : PP=" + DoubleToString(g_PP, _Digits) +
-               " S1=" + DoubleToString(g_S1, _Digits) +
-               " R1=" + DoubleToString(g_R1, _Digits),
-               cx, cy, row, lh, corner, clrAqua, 7);
+      DashLine("05h_pvt",  "  Pivot PP: " + DoubleToString(g_PP, _Digits),
+               cx, cy, row, lh, corner, clrAqua, 9); row++;
+      DashLine("05h_pvt2", "  S1: " + DoubleToString(g_S1, _Digits) +
+               "   R1: " + DoubleToString(g_R1, _Digits),
+               cx, cy, row, lh, corner, clrAqua, 9);
    } else {
-      DashLine("05h_pvt", "  Pivot   : n/a", cx, cy, row, lh, corner, clrDimGray, 7);
+      DashLine("05h_pvt",  "  Pivot   : n/a", cx, cy, row, lh, corner, clrDimGray, 9);
+      DashLine("05h_pvt2", "",                 cx, cy, row, lh, corner, clrGray,    9);
    }
    row++;
 
    // Session AMD levels
-   string amdStr = "";
    if(g_AsianHigh > 0 && g_AsianLow < 99999)
-      amdStr += "As:" + DoubleToString(g_AsianLow, _Digits) + "-" +
-                DoubleToString(g_AsianHigh, _Digits);
-   if(g_LondonHigh > 0 && g_LondonLow < 99999) {
-      if(amdStr != "") amdStr += " ";
-      amdStr += "Ld:" + DoubleToString(g_LondonLow, _Digits) + "-" +
-                DoubleToString(g_LondonHigh, _Digits);
-   }
-   if(amdStr == "") amdStr = "n/a";
-   DashLine("05i_amd", "  AMD     : " + amdStr,
-            cx, cy, row, lh, corner, clrAqua, 7); row++;
+      DashLine("05i_amd",  "  Asian H: " + DoubleToString(g_AsianHigh, _Digits) +
+               "  L: " + DoubleToString(g_AsianLow, _Digits),
+               cx, cy, row, lh, corner, clrAqua, 9);
+   else
+      DashLine("05i_amd",  "  Asian   : n/a", cx, cy, row, lh, corner, clrDimGray, 9);
+   row++;
+   if(g_LondonHigh > 0 && g_LondonLow < 99999)
+      DashLine("05i_amd2", "  London H: " + DoubleToString(g_LondonHigh, _Digits) +
+               "  L: " + DoubleToString(g_LondonLow, _Digits),
+               cx, cy, row, lh, corner, clrAqua, 9);
+   else
+      DashLine("05i_amd2", "  London  : n/a", cx, cy, row, lh, corner, clrDimGray, 9);
+   row++;
 
    // Prev day
    if(g_PrevDayHigh > 0) {
-      DashLine("05j_pd", "  PrevDay : H:" + DoubleToString(g_PrevDayHigh, _Digits) +
-               " L:" + DoubleToString(g_PrevDayLow, _Digits),
-               cx, cy, row, lh, corner, clrYellow, 7);
+      DashLine("05j_pd", "  PrevDay H: " + DoubleToString(g_PrevDayHigh, _Digits) +
+               "  L: " + DoubleToString(g_PrevDayLow, _Digits),
+               cx, cy, row, lh, corner, clrYellow, 9);
    } else {
-      DashLine("05j_pd", "  PrevDay : n/a", cx, cy, row, lh, corner, clrDimGray, 7);
+      DashLine("05j_pd", "  PrevDay  : n/a", cx, cy, row, lh, corner, clrDimGray, 9);
    }
    row++;
 
@@ -1918,7 +1942,7 @@ void UpdateDashboard()
    // ======================================================================
    int rowR = 0;
 
-   DashLine("R_title", "[ TRADE & STATS ]",  rx, cy, rowR, lh, corner, clrWhite, 10); rowR++;
+   DashLine("R_title", "[ TRADE & STATS ]",  rx, cy, rowR, lh, corner, clrWhite, 12); rowR++;
    rowR++;
 
    // --- Open trade info ---
@@ -1927,76 +1951,82 @@ void UpdateDashboard()
       color  dirClr = (g_TradeDir == 1) ? clrLime  : clrTomato;
       string pnlStr = (g_TradePnL >= 0 ? "+$" : "-$") + DoubleToString(MathAbs(g_TradePnL), 2);
 
-      DashLine("R_trade", dirStr + " " + DoubleToString(g_TradeLot, 2) + "L" +
-               "  @" + DoubleToString(g_TradeEntry, _Digits) +
-               "  Net:" + pnlStr,
-               rx, cy, rowR, lh, corner, dirClr, 9); rowR++;
-
-      DashLine("R_sltp",  "  SL:" + DoubleToString(g_TradeSL, _Digits) +
-               "  TP:" + DoubleToString(g_TradeTP, _Digits),
-               rx, cy, rowR, lh, corner, clrAqua, 8); rowR++;
-
+      DashLine("R_trade",  dirStr + "  " + DoubleToString(g_TradeLot, 2) + " lots   Net: " + pnlStr,
+               rx, cy, rowR, lh, corner, dirClr, 11); rowR++;
+      DashLine("R_entry",  "  Entry : " + DoubleToString(g_TradeEntry, _Digits),
+               rx, cy, rowR, lh, corner, clrWhite, 10); rowR++;
+      DashLine("R_sltp",   "  SL    : " + DoubleToString(g_TradeSL, _Digits),
+               rx, cy, rowR, lh, corner, clrTomato, 10); rowR++;
+      DashLine("R_tp",     "  TP    : " + DoubleToString(g_TradeTP, _Digits),
+               rx, cy, rowR, lh, corner, clrLime, 10); rowR++;
       double rr = 0;
       if(g_SL_USD > 0) rr = g_TP_USD / g_SL_USD;
-      DashLine("R_rr", "  SL$:" + DoubleToString(PriceToPips(g_SL_USD), 1) + "p" +
-               "  TP$:" + DoubleToString(PriceToPips(g_TP_USD), 1) + "p" +
-               "  RR:" + DoubleToString(rr, 1),
-               rx, cy, rowR, lh, corner, clrSilver, 8); rowR++;
+      DashLine("R_rr",     "  RR: " + DoubleToString(rr, 1) +
+               "   SL: " + DoubleToString(PriceToPips(g_SL_USD), 1) + "p" +
+               "  TP: " + DoubleToString(PriceToPips(g_TP_USD), 1) + "p",
+               rx, cy, rowR, lh, corner, clrSilver, 10); rowR++;
    } else {
-      DashLine("R_trade", "Trade   : NONE",              rx, cy, rowR, lh, corner, clrGray, 9); rowR++;
-      DashLine("R_sltp",  "",                             rx, cy, rowR, lh, corner, clrGray, 8); rowR++;
-      DashLine("R_rr",    "",                             rx, cy, rowR, lh, corner, clrGray, 8); rowR++;
+      DashLine("R_trade",  "Trade  : NONE",  rx, cy, rowR, lh, corner, clrGray, 11); rowR++;
+      DashLine("R_entry",  "",               rx, cy, rowR, lh, corner, clrGray, 10); rowR++;
+      DashLine("R_sltp",   "",               rx, cy, rowR, lh, corner, clrGray, 10); rowR++;
+      DashLine("R_tp",     "",               rx, cy, rowR, lh, corner, clrGray, 10); rowR++;
+      DashLine("R_rr",     "",               rx, cy, rowR, lh, corner, clrGray, 10); rowR++;
    }
    rowR++;
 
    // --- Today's stats ---
-   DashLine("R_dhdr",  "-- Today --",                    rx, cy, rowR, lh, corner, clrDodgerBlue, 8); rowR++;
+   DashLine("R_dhdr",  "-- Today --",                    rx, cy, rowR, lh, corner, clrDodgerBlue, 9); rowR++;
    DashLine("R_dtrd",  "  Trades: " + IntegerToString(g_DailyTrades) +
-            "  W:" + IntegerToString(g_DailyWins) +
-            "  L:" + IntegerToString(g_DailyLosses) +
-            "  Net:" + (g_DailyPnL >= 0 ? "+$" : "-$") + DoubleToString(MathAbs(g_DailyPnL), 2),
-            rx, cy, rowR, lh, corner, (g_DailyPnL >= 0 ? clrLime : clrRed), 8); rowR++;
-   DashLine("R_dmxl",  "  MaxLoss: -$" + DoubleToString(MathAbs(g_DailyMaxLoss), 2),
-            rx, cy, rowR, lh, corner, clrTomato, 8); rowR++;
+            "   W: " + IntegerToString(g_DailyWins) +
+            "   L: " + IntegerToString(g_DailyLosses),
+            rx, cy, rowR, lh, corner, clrSilver, 9); rowR++;
+   DashLine("R_dpnl",  "  Net P&L : " + (g_DailyPnL >= 0 ? "+$" : "-$") + DoubleToString(MathAbs(g_DailyPnL), 2),
+            rx, cy, rowR, lh, corner, (g_DailyPnL >= 0 ? clrLime : clrRed), 9); rowR++;
+   DashLine("R_dmxl",  "  Max Loss: -$" + DoubleToString(MathAbs(g_DailyMaxLoss), 2),
+            rx, cy, rowR, lh, corner, clrTomato, 9); rowR++;
    rowR++;
 
    // --- Account ---
-   DashLine("R_ahdr",  "-- Account --",                  rx, cy, rowR, lh, corner, clrDodgerBlue, 8); rowR++;
+   DashLine("R_ahdr",  "-- Account --",                  rx, cy, rowR, lh, corner, clrDodgerBlue, 9); rowR++;
    double bal = AccountInfoDouble(ACCOUNT_BALANCE);
    double eq  = AccountInfoDouble(ACCOUNT_EQUITY);
    double dd  = (bal > 0) ? ((bal - eq) / bal) * 100.0 : 0;
-   DashLine("R_bal",   "  Balance: $" + DoubleToString(bal, 2) +
-            "  Equity: $" + DoubleToString(eq, 2),
-            rx, cy, rowR, lh, corner, clrWhite, 8); rowR++;
+   DashLine("R_bal",   "  Balance  : $" + DoubleToString(bal, 2),
+            rx, cy, rowR, lh, corner, clrWhite, 9); rowR++;
+   DashLine("R_eq",    "  Equity   : $" + DoubleToString(eq, 2),
+            rx, cy, rowR, lh, corner, clrWhite, 9); rowR++;
    color ddClr = (dd > 3.0) ? clrRed : (dd > 1.0) ? clrOrange : clrLime;
-   DashLine("R_dd",    "  DD: " + DoubleToString(dd, 1) + "%",
-            rx, cy, rowR, lh, corner, ddClr, 8); rowR++;
+   DashLine("R_dd",    "  Drawdown : " + DoubleToString(dd, 1) + "%",
+            rx, cy, rowR, lh, corner, ddClr, 9); rowR++;
    rowR++;
 
    // --- Market info ---
-   DashLine("R_mhdr",  "-- Market --",                   rx, cy, rowR, lh, corner, clrDodgerBlue, 8); rowR++;
+   DashLine("R_mhdr",  "-- Market --",                   rx, cy, rowR, lh, corner, clrDodgerBlue, 9); rowR++;
    long spPts = SymbolInfoInteger(_Symbol, SYMBOL_SPREAD);
    double spPips = (double)spPts * _Point / g_PipFactor;
-   DashLine("R_mkt",   "  Spread: " + DoubleToString(spPips, 1) + "p" +
-            "  ATR14: " + DoubleToString(g_ATRPips, 1) + "p" +
-            "  Vol: x" + DoubleToString(g_VolRatio, 1),
-            rx, cy, rowR, lh, corner, clrSilver, 8); rowR++;
+   DashLine("R_mkt",   "  Spread  : " + DoubleToString(spPips, 1) + "p" +
+            "   ATR14 : " + DoubleToString(g_ATRPips, 1) + "p",
+            rx, cy, rowR, lh, corner, clrSilver, 9); rowR++;
+   DashLine("R_mkt2",  "  Volume  : x" + DoubleToString(g_VolRatio, 1) +
+            "   (" + g_VolumeState + ")",
+            rx, cy, rowR, lh, corner, clrSilver, 9); rowR++;
    rowR++;
 
    // --- NB Training info ---
-   DashLine("R_thdr",  "-- Brain --",                    rx, cy, rowR, lh, corner, clrDodgerBlue, 8); rowR++;
-   DashLine("R_tinfo", "  Samples: " + IntegerToString(g_SampleCount) +
-            "  Priors B:" + DoubleToString(g_Prior[NB_BUY]*100,0) +
-            " S:" + DoubleToString(g_Prior[NB_SELL]*100,0) +
-            " H:" + DoubleToString(g_Prior[NB_HOLD]*100,0),
-            rx, cy, rowR, lh, corner, clrAqua, 7); rowR++;
+   DashLine("R_thdr",  "-- Brain --",                    rx, cy, rowR, lh, corner, clrDodgerBlue, 9); rowR++;
+   DashLine("R_tsmp",  "  Samples  : " + IntegerToString(g_SampleCount),
+            rx, cy, rowR, lh, corner, (g_SampleCount > 0 ? clrAqua : clrOrange), 9); rowR++;
+   DashLine("R_tinfo", "  Priors   : B:" + DoubleToString(g_Prior[NB_BUY]*100,0) +
+            "%  S:" + DoubleToString(g_Prior[NB_SELL]*100,0) +
+            "%  H:" + DoubleToString(g_Prior[NB_HOLD]*100,0) + "%",
+            rx, cy, rowR, lh, corner, clrAqua, 9); rowR++;
    rowR++;
 
    // --- Signal history ---
-   DashLine("R_shdr",  "-- Last Signals --",             rx, cy, rowR, lh, corner, clrDodgerBlue, 8); rowR++;
+   DashLine("R_shdr",  "-- Last Signals --",             rx, cy, rowR, lh, corner, clrDodgerBlue, 9); rowR++;
    for(int s = 0; s < MathMin(g_SignalHistCount, 5); s++) {
       string hStr = "[" + g_SignalHistory[s].dir + "] " +
-                    g_SignalHistory[s].timeStr + " " +
+                    g_SignalHistory[s].timeStr + "  " +
                     DoubleToString(g_SignalHistory[s].prob, 0) + "% -> " +
                     g_SignalHistory[s].result;
       if(g_SignalHistory[s].pnl != 0)
@@ -2004,11 +2034,11 @@ void UpdateDashboard()
                  DoubleToString(MathAbs(g_SignalHistory[s].pnl), 2);
       color hClr = (g_SignalHistory[s].dir == "BUY") ? clrLime : clrTomato;
       DashLine("R_sh" + IntegerToString(s), "  " + hStr,
-               rx, cy, rowR, lh, corner, hClr, 7); rowR++;
+               rx, cy, rowR, lh, corner, hClr, 9); rowR++;
    }
    // Clear remaining slots
    for(int s = g_SignalHistCount; s < 5; s++) {
-      DashLine("R_sh" + IntegerToString(s), "", rx, cy, rowR, lh, corner, clrGray, 7); rowR++;
+      DashLine("R_sh" + IntegerToString(s), "", rx, cy, rowR, lh, corner, clrGray, 9); rowR++;
    }
 
    // Resize right panel
@@ -2069,7 +2099,7 @@ int OnInit()
    trade.SetExpertMagicNumber(NB_MAGIC);
 
    // Initial training (delayed — need indicator buffers populated)
-   g_LastBarTime = iTime(_Symbol, PERIOD_M15, 0);
+   g_LastBarTime = 0; // Set to 0 so first tick triggers immediate training
 
    // Dashboard refresh timer (1 Hz)
    EventSetTimer(1);
