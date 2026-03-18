@@ -2059,6 +2059,7 @@ void CleanupDashboard()
       if(StringFind(name, DASH_PREFIX) == 0)
          ObjectDelete(0, name);
    }
+   ChartRedraw(0);
 }
 
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
