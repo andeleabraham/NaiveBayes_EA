@@ -2053,12 +2053,7 @@ void UpdateDashboard()
 //+------------------------------------------------------------------+
 void CleanupDashboard()
 {
-   int total = ObjectsTotal(0, 0, -1);
-   for(int i = total - 1; i >= 0; i--) {
-      string name = ObjectName(0, i, 0, -1);
-      if(StringFind(name, DASH_PREFIX) == 0)
-         ObjectDelete(0, name);
-   }
+   ObjectsDeleteAll(0, DASH_PREFIX, -1, -1);
    ChartRedraw(0);
 }
 
