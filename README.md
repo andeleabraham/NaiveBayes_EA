@@ -13,9 +13,8 @@ This project contains MetaTrader 5 Expert Advisor source code for a Naive Bayes-
 
 ## Gold Bias Pullback Screenshot
 
-If a screenshot is available, place it next to this README and reference it here to show the EA interface.
 
-![Gold Bias Pullback UI](GoldBiasPullback_UI.png)
+![Gold Bias Pullback UI](GoldBiasPullback_UI_V2-1.png)
 
 ## Legacy File
 
