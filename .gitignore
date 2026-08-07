@@ -1,0 +1,2 @@
+# Ignore compiled MetaTrader 5 Expert Advisor binaries
+*.ex5
