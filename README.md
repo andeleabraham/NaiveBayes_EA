@@ -9,6 +9,13 @@ This project contains MetaTrader 5 Expert Advisor source code for a Naive Bayes-
 - `NaiveBayes_GoldBiasPullback_EA.mq5`
   - Main current strategy file
   - Implements a gold bias pullback approach combined with a Naive Bayes decision model
+  - Includes Murray levels and additional informational labels attached to the `.mq5` file
+
+## Gold Bias Pullback Screenshot
+
+If a screenshot is available, place it next to this README and reference it here to show the EA interface.
+
+![Gold Bias Pullback UI](GoldBiasPullback_UI.png)
 
 ## Legacy File
 
